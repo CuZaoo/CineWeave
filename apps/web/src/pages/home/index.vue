@@ -5,8 +5,11 @@
     <aside id="homeSidebar" class="homeSidebar" aria-label="首页侧栏">
       <div class="sidebarHeader">
         <div class="sidebarBrand">
-          <el-image class="sidebarLogo" :src="logoUrl" fit="contain" alt="Toonflow" />
-          <span class="brandName">Toonflow</span>
+          <el-image class="sidebarLogo" :src="logoUrl" fit="contain" alt="CineWeave" />
+          <div class="brandTitleGroup">
+            <span class="brandName">CineWeave</span>
+            <span class="brandBadge">STUDIO</span>
+          </div>
         </div>
         <button class="sidebarToggle" type="button" :aria-label="sidebarCollapsed ? '展开侧栏' : '收起侧栏'" :title="sidebarCollapsed ? '展开侧栏' : '收起侧栏'" :aria-expanded="!sidebarCollapsed" aria-controls="homeSidebar" @click="sidebarCollapsed = !sidebarCollapsed">
           <icon-layout-sidebar-left-expand v-if="sidebarCollapsed" :size="18" aria-hidden="true" />
@@ -18,13 +21,14 @@
           <component :is="section.icon" :size="18" aria-hidden="true" />
           <span class="sidebarText">{{ translate(section.label) }}</span>
         </button>
+        <hr class="sidebarDivider" />
+        <button v-for="section in studioSections" :key="section.id" class="sidebarItem" :class="{ active: activeSection === section.id }" type="button" :aria-current="activeSection === section.id ? 'page' : undefined" :aria-label="section.label" :title="section.label" @click="showSection(section.id)">
+          <component :is="section.icon" :size="18" aria-hidden="true" />
+          <span class="sidebarText">{{ section.label }}</span>
+        </button>
         <button v-if="currentUser?.role !== 'user'" class="sidebarItem" :class="{ active: activeSection === 'assets' }" type="button" :aria-current="activeSection === 'assets' ? 'page' : undefined" aria-label="素材库" title="素材库" @click="showSection('assets')">
           <icon-library-photo :size="18" aria-hidden="true" />
           <span class="sidebarText">素材库</span>
-        </button>
-        <button v-if="!publicWeb" class="sidebarItem" :class="{ active: activeSection === 'pluginMarket' }" type="button" :aria-current="activeSection === 'pluginMarket' ? 'page' : undefined" aria-label="插件市场" title="插件市场" @click="showSection('pluginMarket')">
-          <icon-building-store :size="18" aria-hidden="true" />
-          <span class="sidebarText">插件市场</span>
         </button>
         <hr v-if="currentUser?.role !== 'user'" class="sidebarDivider" />
         <button class="sidebarItem" :class="{ active: activeSection === 'trumanMap' }" type="button" :aria-current="activeSection === 'trumanMap' ? 'page' : undefined" aria-label="白模预演 TrumanMap" title="白模预演 TrumanMap" @click="showSection('trumanMap')">
@@ -42,11 +46,10 @@
         <el-main class="pageContent">
           <homePage v-show="activeSection === 'home'" :disabled="creating || opening" :loading="creating" @create="createProject" @open="openProject" @showSection="showSection" />
           <projectsPage v-show="activeSection === 'projects'" :disabled="creating || opening" :loading="creating || !!relocationPicker?.selecting" @create="createProject()" @open="openProject" />
-          <explorePage v-show="activeSection === 'explore'" :scrollElement="pageScroll?.wrapRef" />
-          <section v-if="!publicWeb && activeSection === 'pluginMarket'" class="marketPage" aria-labelledby="marketTitle">
-            <h2 id="marketTitle">插件市场</h2>
-            <pluginMarket />
-          </section>
+          <studioArrange v-if="activeSection === 'arrange'" @openProject="openProjectByDirectory" />
+          <studioAssembly v-if="activeSection === 'assembly'" />
+          <studioHistory v-if="activeSection === 'history'" @openProject="openProjectByDirectory" />
+          <studioComfyConfig v-if="activeSection === 'comfy'" />
           <trumanMapPage v-show="activeSection === 'trumanMap'" />
         </el-main>
       </div>
@@ -65,7 +68,7 @@ import axios from "axios";
 import { defineAsyncComponent, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { ElMessage, ElMessageBox, type ScrollbarInstance } from "element-plus";
-import { IconHome, IconCompass, IconFolder } from "@tabler/icons-vue";
+import { IconHome, IconFolder, IconLayoutGrid, IconMovie, IconHistory, IconCpu } from "@tabler/icons-vue";
 import type { HomeAdvertisement, HomeAdvertisements } from "@toonflow/server/channel";
 import logoUrl from "@toonflow/assets/logo.svg";
 import { useWorkspaceStore, type Project } from "@/stores/workspace";
@@ -96,8 +99,24 @@ const activeSection = ref("home");
 const homeSections = [
   { id: "home", label: "首页", icon: IconHome },
   { id: "projects", label: "项目", icon: IconFolder },
-  { id: "explore", label: "探索", icon: IconCompass },
 ];
+const studioSections = [
+  { id: "arrange", label: "素材编排台", icon: IconLayoutGrid },
+  { id: "assembly", label: "成片编排台", icon: IconMovie },
+  { id: "history", label: "历史生成", icon: IconHistory },
+  { id: "comfy", label: "算力与 ComfyUI", icon: IconCpu },
+];
+const studioArrange = defineAsyncComponent(() => import("./pages/studio/StudioArrange.vue"));
+const studioAssembly = defineAsyncComponent(() => import("./pages/studio/StudioAssembly.vue"));
+const studioHistory = defineAsyncComponent(() => import("./pages/studio/StudioHistory.vue"));
+const studioComfyConfig = defineAsyncComponent(() => import("./pages/studio/StudioComfyConfig.vue"));
+(window as typeof window & { __CINEWEAVE_NATIVE_STUDIO__?: boolean }).__CINEWEAVE_NATIVE_STUDIO__ = true;
+function openProjectByDirectory(dir: string) {
+  const match = workspaceStore.projectList.find(p => p.directory === dir || p.directory.endsWith("/" + dir));
+  const directory = match?.directory ?? dir;
+  const name = match?.name ?? (directory.split("/").filter(Boolean).pop() || "Demo");
+  void openProject({ directory, name, lastOpenedAt: Date.now() } as Project);
+}
 const mobileConnect = defineAsyncComponent(() => import("@/components/mobileConnect.vue"));
 const pluginMarket = defineAsyncComponent(() => import("@/components/settings/panels/pluginMarket/index.vue"));
 const router = useRouter();
@@ -109,6 +128,23 @@ const workspaceStore = useWorkspaceStore();
 
 onMounted(() => {
   void loadAdvertisements();
+  // Expose direct project opener for CineWeave HUD (instant canvas open without DOM scraping)
+  (window as typeof window & { __CINEWEAVE_OPEN_PROJECT__?: (dir: string) => Promise<void> }).__CINEWEAVE_OPEN_PROJECT__ = async (projectDir: string) => {
+    const raw = String(projectDir || "").trim();
+    if (!raw) return;
+    const match = workspaceStore.projectList.find(p => p.directory === raw || p.directory.endsWith("/" + raw) || p.name === raw);
+    const directory = match?.directory ?? (raw.startsWith("/") ? raw : `/app/data/workspaces/${raw}`);
+    const name = match?.name ?? (directory.split("/").filter(Boolean).pop() || "Demo");
+    await openProject({ directory, name, lastOpenedAt: Date.now() } as Project);
+  };
+  // Auto-discover default Demo workspace if project list is empty
+  if (!workspaceStore.projectList.length) {
+    void useWorkspaceFiles("/app/data/workspaces/Demo").list().then(({ directory }) => {
+      if (!workspaceStore.projectList.some(p => p.directory === directory)) {
+        workspaceStore.projectList.push({ directory, name: "Demo", lastOpenedAt: Date.now() } as Project);
+      }
+    }).catch(() => {});
+  }
 });
 
 onUnmounted(() => {
@@ -134,9 +170,9 @@ async function loadAdvertisements() {
   if (import.meta.env.DEV && typeof preview === "string" && ["text", "image", "web", "carousel", "stack"].includes(preview)) {
     const now = Date.now();
     const previewSlides: { title: string; subtitle: string; color: string; actionType: HomeAdvertisement["actionType"]; actionTarget: string }[] = [
-      { title: "探索创作灵感", subtitle: "从一个想法，开始你的下一个作品", color: "#273442", actionType: preview === "web" ? "web" : "path", actionTarget: preview === "web" ? "https://github.com/HBAI-Ltd/Toonflow-app" : "/home?section=explore" },
+      { title: "探索创作灵感", subtitle: "从一个想法，开始你的下一个作品", color: "#273442", actionType: preview === "web" ? "web" : "path", actionTarget: preview === "web" ? "https://github.com/CuZaoo/CineWeave" : "/home?section=explore" },
       { title: "搭建你的工作流", subtitle: "前往插件市场，发现更多创作工具", color: "#2c303b", actionType: "settings", actionTarget: "pluginMarket" },
-      { title: "一起创造更多", subtitle: "在 GitHub 了解 Toonflow 的新进展", color: "#243734", actionType: "web", actionTarget: "https://github.com/HBAI-Ltd/Toonflow-app" },
+      { title: "一起创造更多", subtitle: "在 GitHub 了解 CineWeave 的新进展", color: "#243734", actionType: "web", actionTarget: "https://github.com/CuZaoo/CineWeave" },
     ];
     const sidebar = previewSlides.map((slide, index): HomeAdvertisement => ({
       title: slide.title,
@@ -152,7 +188,7 @@ async function loadAdvertisements() {
         <circle cx="330" cy="237" r="12" fill="#fff" opacity=".85"/>
         <path d="m495 146 25 14-25 14z" fill="#fff"/>
         <g fill="#fff" font-family="Arial, Microsoft YaHei, sans-serif">
-          <text x="40" y="58" font-size="17" letter-spacing="3" opacity=".7">TOONFLOW · PREVIEW</text>
+          <text x="40" y="58" font-size="17" letter-spacing="3" opacity=".7">CINEWEAVE · PREVIEW</text>
           <text x="40" y="136" font-size="38" font-weight="bold">${slide.title}</text>
           <text x="40" y="177" font-size="19" opacity=".7">${slide.subtitle}</text>
           <text x="40" y="303" font-size="16" opacity=".6">侧栏轮播预览 · ${index + 1} / 3</text>
@@ -174,7 +210,7 @@ async function loadAdvertisements() {
       </svg>`)}`;
     const banner: HomeAdvertisement = {
       title: "创作灵感，从这里开始",
-      content: "探索 **节点与技能**，开始你的下一个作品。\n[创作灵感](/home?section=explore) · [插件市场](settings:pluginMarket) · [项目主页](https://github.com/HBAI-Ltd/Toonflow-app)",
+      content: "探索 **节点与技能**，开始你的下一个作品。\n[创作灵感](/home?section=explore) · [插件市场](settings:pluginMarket) · [项目主页](https://github.com/CuZaoo/CineWeave)",
       imageUrl: preview === "image" ? bannerImage : "",
       buttonText: "发现工具",
       actionType: "settings",
@@ -195,12 +231,7 @@ async function loadAdvertisements() {
     };
     return;
   }
-  try {
-    const result = await http<HomeAdvertisements>({ method: "GET", url: "/api/channel/community/getAdvertisements", signal: pageLifetime.signal });
-    if (!pageLifetime.signal.aborted) advertisements.value = result;
-  } catch (error) {
-    if (!pageLifetime.signal.aborted) console.warn("加载首页广告失败", error);
-  }
+  // Disabled upstream third-party advertisement feed in CineWeave.
 }
 
 async function activateAdvertisement(advertisement: HomeAdvertisement) {
@@ -297,7 +328,7 @@ async function createProject(request?: NonNullable<typeof workspaceStore.pending
 
 <style lang="scss" scoped>
 .home {
-  --sidebarWidth: 240px;
+  --sidebarWidth: 252px;
   --sidebarMotion: 220ms;
   --sidebarFade: 140ms;
   position: relative;
@@ -307,7 +338,7 @@ async function createProject(request?: NonNullable<typeof workspaceStore.pending
   height: 100dvh;
   overflow: hidden;
   color: var(--el-text-color-primary);
-  background: color-mix(in srgb, var(--el-bg-color) 96%, var(--el-text-color-primary));
+  background: var(--el-bg-color-page);
   transition: grid-template-columns var(--sidebarMotion) ease;
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
@@ -404,14 +435,34 @@ async function createProject(request?: NonNullable<typeof workspaceStore.pending
           .dark & { filter: invert(1); }
         }
 
+        .brandTitleGroup {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          min-width: 0;
+        }
+
         .brandName {
           max-width: 150px;
           overflow: hidden;
-          font-size: 20px;
-          font-weight: 600;
-          letter-spacing: -0.5px;
+          font-size: 19px;
+          font-weight: 700;
+          letter-spacing: -0.4px;
           white-space: nowrap;
           transition: max-width var(--sidebarMotion) ease, opacity var(--sidebarFade) ease;
+        }
+
+        .brandBadge {
+          flex-shrink: 0;
+          padding: 1px 6px;
+          border-radius: 999px;
+          background: var(--el-color-primary-light-9);
+          border: 1px solid var(--el-color-primary-light-7);
+          color: var(--el-color-primary);
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          line-height: 16px;
         }
       }
 
@@ -468,10 +519,25 @@ async function createProject(request?: NonNullable<typeof workspaceStore.pending
         transition: max-width var(--sidebarMotion) ease, opacity var(--sidebarFade) ease;
       }
 
-      &:hover:not(:disabled) { background: var(--el-fill-color); color: var(--el-text-color-primary); }
+      &:hover:not(:disabled) { background: var(--el-fill-color-light); color: var(--el-text-color-primary); }
       &:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
       &:disabled { cursor: wait; opacity: 0.6; }
-      &.active { background: var(--el-fill-color-darker); color: var(--el-text-color-primary); font-weight: 500; }
+      &.active {
+        position: relative;
+        background: var(--el-color-primary-light-9);
+        color: var(--el-color-primary);
+        font-weight: 600;
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 9px;
+          bottom: 9px;
+          width: 3px;
+          border-radius: 0 3px 3px 0;
+          background: var(--el-color-primary);
+        }
+      }
     }
 
     .sidebarNav, .sidebarFooter { display: flex; flex-direction: column; gap: 4px; }

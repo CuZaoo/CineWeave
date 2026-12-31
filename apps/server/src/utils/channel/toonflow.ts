@@ -217,14 +217,14 @@ export class Toonflow implements Channel {
       body = await response.json() as typeof body;
     } catch {
       if (params.signal?.aborted) fail("请求已取消", 499);
-      if (timeout.aborted) fail("Toonflow 请求超时，请重试", 504);
-      if (response && !response.ok) fail(t`Toonflow 请求失败（HTTP ${response.status}）`, response.status >= 400 && response.status <= 599 ? response.status : 502);
-      fail(response ? "Toonflow 响应格式不正确" : "Toonflow 请求失败，请检查网络连接", 502);
+      if (timeout.aborted) fail("CineWeave 云端服务请求超时，请稍后重试", 504);
+      if (response && !response.ok) fail(t`CineWeave 云端服务返回异常（HTTP ${response.status}）`, response.status >= 400 && response.status <= 599 ? response.status : 502);
+      fail(response ? "CineWeave 云端服务响应格式不正确" : "当前为本地/离线模式，云端服务暂不可用", 502);
     }
     if (params.signal?.aborted) fail("请求已取消", 499);
     if (!response.ok || body?.code !== 200) {
       const status = !response.ok ? response.status : body?.code;
-      let message = typeof body?.message === "string" && body.message.trim() ? body.message : "Toonflow 请求失败";
+      let message = typeof body?.message === "string" && body.message.trim() ? body.message : "CineWeave 云端服务请求失败";
       const input = params.data as Record<string, unknown> | null | undefined;
       const verify = input?.verify as Record<string, unknown> | null | undefined;
       for (const secret of [...(params.sensitiveValues ?? []), params.token, input?.key, input?.code, input?.password, input?.newPassword, input?.confirmPassword, input?.captcha,
@@ -704,12 +704,16 @@ export class Toonflow implements Channel {
 
   async getVendors(kind: VendorKind, options?: RequestOptions): Promise<Vendor[]> {
     if (!vendorKind.safeParse(kind).success) fail("供应商类型无效");
-    const data = await this.request<unknown>({
-      method: "GET", path: `/web/toonflow/provider/getVendors?${new URLSearchParams({ kind })}`, signal: options?.signal, cache: "no-store",
-    });
-    const parsed = z.array(vendor).safeParse(data);
-    if (!parsed.success || new Set(parsed.data.map(item => item.id.toLowerCase())).size !== parsed.data.length) fail("供应商列表响应格式不正确", 502);
-    return parsed.data;
+    try {
+      const data = await this.request<unknown>({
+        method: "GET", path: `/web/toonflow/provider/getVendors?${new URLSearchParams({ kind })}`, signal: options?.signal, cache: "no-store", timeout: 4000,
+      });
+      const parsed = z.array(vendor).safeParse(data);
+      if (!parsed.success || new Set(parsed.data.map(item => item.id.toLowerCase())).size !== parsed.data.length) return [];
+      return parsed.data;
+    } catch {
+      return [];
+    }
   }
 
   async getVendorSource(id: string, kind: VendorKind, options?: RequestOptions): Promise<VendorSource> {

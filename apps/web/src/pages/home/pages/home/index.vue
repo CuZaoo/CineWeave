@@ -2,8 +2,33 @@
   <div class="homePanel">
     <section class="creationPanel" aria-label="创建项目">
       <div class="brand">
-        <el-image class="brandLogo" :src="logoUrl" fit="contain" alt="Toonflow" />
-        <h1>今天要做点什么？</h1>
+        <div class="brandLockup">
+          <el-image class="brandLogo" :src="logoUrl" fit="contain" alt="CineWeave" />
+          <span class="brandEyebrow">CINEWEAVE · 织影 DIRECTOR CONSOLE</span>
+        </div>
+        <h1>从素材编排到多卡精渲，掌控每一帧画面</h1>
+      </div>
+      <div class="studioDeck">
+        <button type="button" class="deckCard" @click="emit('showSection', 'arrange')">
+          <span class="deckTag">01 · PRE-PROD</span>
+          <strong>素材编排台</strong>
+          <span>图音配对、正脸锚点与多图分组，一键生成 H3 画布</span>
+        </button>
+        <button type="button" class="deckCard" @click="emit('showSection', 'assembly')">
+          <span class="deckTag">02 · ASSEMBLY</span>
+          <strong>成片编排台</strong>
+          <span>视频与静帧混排、镜头占位排序与清单导出</span>
+        </button>
+        <button type="button" class="deckCard" @click="emit('showSection', 'history')">
+          <span class="deckTag">03 · DAILIES</span>
+          <strong>历史生成</strong>
+          <span>回放全部出片、快速回溯原画布或一键入库</span>
+        </button>
+        <button type="button" class="deckCard accent" @click="emit('showSection', 'comfy')">
+          <span class="deckTag">04 · COMPUTE</span>
+          <strong>算力与 ComfyUI</strong>
+          <span>多卡实时显存监控、推荐启动参数与公用配置模板</span>
+        </button>
       </div>
       <div class="promptArea">
         <el-card class="promptCard" :class="{ draggingAttachments }" shadow="never" @dragenter.capture="dragEnterAttachments" @dragover.capture="dragOverAttachments" @dragleave.capture="dragLeaveAttachments" @drop.capture="dropAttachments">
@@ -117,7 +142,7 @@ const placeholderPhrases = [
 const promptPlaceholder = ref(translate(placeholderPhrases[0]!));
 
 onMounted(() => {
-  void loadExploreProjects();
+  // Disabled upstream cloud explore feed in CineWeave Studio.
   window.addEventListener("dragend", clearAttachmentDrag, true);
   window.addEventListener("drop", clearAttachmentDrag, true);
   window.addEventListener("blur", clearAttachmentDrag);
@@ -299,26 +324,87 @@ async function restoreAttachment(index: number) {
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: clamp(8px, 1vw, 12px);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 28px;
+
+      .brandLockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 12px 5px 7px;
+        border-radius: 999px;
+        border: 1px solid var(--el-color-primary-light-7);
+        background: var(--el-color-primary-light-9);
+      }
 
       .brandLogo {
         flex-shrink: 0;
-        width: clamp(28px, 3.4vw, 44px);
-        height: clamp(28px, 3.4vw, 44px);
+        width: 22px;
+        height: 22px;
 
         .dark & {
           filter: invert(1);
         }
       }
 
+      .brandEyebrow {
+        color: var(--el-color-primary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+
       h1 {
         margin: 0;
-        font-size: clamp(22px, 3vw, 34px);
-        font-weight: 500;
-        line-height: 1.3;
-        letter-spacing: -0.5px;
+        font-size: clamp(26px, 3.2vw, 38px);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.03em;
+      }
+    }
+
+    .studioDeck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+
+      .deckCard {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 16px 18px;
+        border: 1px solid var(--cw-border-hairline);
+        border-radius: 14px;
+        background: var(--cw-surface);
+        color: var(--el-text-color-primary);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+
+        &:hover {
+          border-color: var(--el-color-primary);
+          transform: translateY(-2px);
+          box-shadow: var(--cw-shadow-card);
+        }
+
+        &.accent {
+          border-color: var(--el-color-primary-light-7);
+          background: linear-gradient(135deg, var(--cw-surface) 0%, var(--el-color-primary-light-9) 100%);
+        }
+
+        .deckTag {
+          color: var(--el-color-primary);
+          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+        strong { font-size: 15px; font-weight: 600; }
+        span:last-child { color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.45; }
       }
     }
 

@@ -1,33 +1,21 @@
 <template>
   <div class="homeAccount" :class="{ collapsed }">
-    <el-dropdown class="accountDropdown" trigger="click" placement="top-start" popperClass="homeAccountMenu" @command="handleCommand" @visibleChange="(opened: boolean) => { if (opened) refreshBalance(); }">
-      <button class="accountTrigger" type="button" :aria-label="loggedIn ? '账号与余额' : '更多'" :title="loggedIn ? accountName : '更多'" aria-haspopup="menu">
-        <span v-if="loggedIn" class="accountInfo">
-          <span class="accountName">{{ accountName }}</span>
-          <span v-if="showBalance" class="accountBalance" :title="balanceError || balanceText"><span>余额</span><span>{{ balanceText || '—' }}</span></span>
-        </span>
-        <icon-dots v-else class="moreIcon" :size="18" aria-hidden="true" />
-        <span v-if="!loggedIn" class="moreLabel">更多</span>
-        <icon-chevron-up v-if="loggedIn" class="accountChevron" :size="14" aria-hidden="true" />
+    <el-dropdown class="accountDropdown" trigger="click" placement="top-start" popperClass="homeAccountMenu" @command="handleCommand">
+      <button class="accountTrigger" type="button" aria-label="工作台设置与更多" title="设置与更多" aria-haspopup="menu">
+        <icon-settings class="moreIcon" :size="18" aria-hidden="true" />
+        <span class="moreLabel">工作台设置</span>
+        <icon-chevron-up class="accountChevron" :size="14" aria-hidden="true" />
       </button>
       <template #dropdown>
         <el-dropdown-menu>
-          <el-dropdown-item class="accountMenuItem" :icon="IconSettings" command="settings">设置</el-dropdown-item>
+          <el-dropdown-item class="accountMenuItem" :icon="IconSettings" command="settings">偏好设置</el-dropdown-item>
           <el-dropdown-item v-if="!publicWeb" class="accountMenuItem" :class="{ connected: deviceHubEnabled || mobileConnection.online === true }" command="deviceLink" :icon="deviceHubEnabled || mobileConnection.mode === 'remote' ? IconDeviceDesktop : IconQrcode">
             <span>{{ mobileConnectionLabel }}</span>
           </el-dropdown-item>
-          <el-dropdown-item class="accountMenuItem" :icon="IconBrandGithub" command="github">Github</el-dropdown-item>
-          <el-dropdown-item v-if="loggedIn" class="accountMenuItem" :icon="IconLogout" command="logout" :disabled="loggingOut">退出登录</el-dropdown-item>
-          <el-dropdown-item v-else class="accountMenuItem" :icon="IconLogin" command="account">登录</el-dropdown-item>
+          <el-dropdown-item class="accountMenuItem" :icon="IconBrandGithub" command="github">GitHub · CineWeave</el-dropdown-item>
         </el-dropdown-menu>
       </template>
     </el-dropdown>
-    <el-badge v-if="updateDownloading || hasDesktopUpdate" class="updateBadge" isDot :hidden="updateDownloading">
-      <el-button v-if="updateDownloading" class="updateButton" type="primary" plain size="small" loading title="正在下载" aria-label="正在下载" @click="emit('openUpdate')">
-        <span class="updateLabel">{{ updatePercentage === undefined ? "正在下载" : `${updatePercentage}%` }}</span>
-      </el-button>
-      <el-button v-else class="updateButton" type="primary" plain size="small" :icon="IconDownload" title="发现新版本" aria-label="发现新版本" @click="emit('openUpdate')"><span class="updateLabel">新版</span></el-button>
-    </el-badge>
   </div>
 </template>
 
@@ -61,30 +49,14 @@ const moneyFormat = computed(() => new Intl.NumberFormat(locale.value, { style: 
 let controller: AbortController | undefined;
 
 async function refreshBalance() {
-  controller?.abort();
-  if (!showBalance.value || document.hidden) return;
-  const request = new AbortController();
-  controller = request;
-  balanceError.value = "";
-  try {
-    if (publicWeb.value) {
-      const result = await http<{ wallets: { currency: "CNY" | "USD"; balance: string }[] }>({ method: "GET", url: "/api/multiTenant/user/balance", signal: request.signal });
-      if (!request.signal.aborted) balanceText.value = result.wallets.map(wallet => `${wallet.balance} ${wallet.currency}`).join(" / ");
-    } else {
-      const token = toonflowAccountToken.value;
-      const result = await http<PreviewData>({ method: "GET", url: "/api/channel/account/getPreviewData", signal: request.signal, headers: { Authorization: `Bearer ${token}` } });
-      if (!request.signal.aborted && toonflowAccountToken.value === token) balanceText.value = moneyFormat.value.format(result.totalPoints);
-    }
-  } catch (error) {
-    if (!request.signal.aborted) balanceError.value = error instanceof Error ? error.message : translate("加载余额失败，请刷新重试");
-  }
+  // Cloud account & balance removed in CineWeave Studio.
 }
 
 async function handleCommand(command: string) {
   if (command === "settings") emit("openSettings");
   if (command === "account") emit("openAccount");
   if (command === "deviceLink") emit("openDeviceLink");
-  if (command === "github") window.open("https://github.com/HBAI-Ltd/Toonflow-app", "_blank", "noopener,noreferrer");
+  if (command === "github") window.open("https://github.com/CuZaoo/CineWeave", "_blank", "noopener,noreferrer");
   if (command !== "logout" || loggingOut.value) return;
   loggingOut.value = true;
   try {

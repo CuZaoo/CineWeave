@@ -1,6 +1,6 @@
 <template>
   <div class="modelLoginGuide">
-    <span>登录 Toonflow 后即可使用官方模型，无需手动配置 API Key。</span>
+    <span>登录账号后即可使用云端模型，或直接配置本地 GPU 供应商，无需手动配置 API Key。</span>
     <el-button type="primary" size="small" @click.stop="openLogin">前往登录</el-button>
   </div>
 </template>

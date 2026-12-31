@@ -1,9 +1,28 @@
+/* CineWeave · 织影 — Director's Control Room Design System */
 html:root {
-  --ui-radius: 8px;
-  --ui-radius-small: calc(var(--ui-radius) * 0.5);
-  --ui-radius-large: calc(var(--ui-radius) * 1.5);
+  --ui-radius: 10px;
+  --ui-radius-small: 6px;
+  --ui-radius-large: 14px;
+  --cw-accent: #d97706;
+  --cw-accent-soft: rgba(217, 119, 6, 0.12);
+  --cw-accent-glow: rgba(217, 119, 6, 0.22);
+  --cw-surface: #ffffff;
+  --cw-surface-subtle: #f7f6f3;
+  --cw-surface-glass: rgba(255, 255, 255, 0.86);
+  --cw-border-hairline: rgba(15, 23, 42, 0.09);
+  --cw-shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --el-color-primary: #d97706;
+  --el-color-primary-light-3: #f59e0b;
+  --el-color-primary-light-5: #fbbf24;
+  --el-color-primary-light-7: #fde68a;
+  --el-color-primary-light-8: #fef3c7;
+  --el-color-primary-light-9: #fffbeb;
+  --el-color-primary-dark-2: #b45309;
   --el-border-radius-base: var(--ui-radius);
   --el-border-radius-small: var(--ui-radius-small);
+  --el-font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
   --td-radius-small: var(--ui-radius-small);
   --td-radius-default: var(--ui-radius);
   --td-radius-medium: var(--ui-radius);
@@ -18,14 +37,73 @@ html:root {
   --td-brand-color-light-hover: var(--el-color-primary-light-8);
   --td-text-color-brand: var(--el-color-primary);
   --td-text-color-link: var(--el-color-primary);
+}
 
+/* Deep Matte Cinema Graphite + Warm Tungsten Amber-Gold Palette */
+html.dark {
+  --cw-accent: #f59e0b;
+  --cw-accent-soft: rgba(245, 158, 11, 0.12);
+  --cw-accent-glow: rgba(245, 158, 11, 0.24);
+  --cw-surface: #12131a;
+  --cw-surface-subtle: #0b0c10;
+  --cw-surface-glass: rgba(18, 19, 26, 0.86);
+  --cw-border-hairline: rgba(255, 255, 255, 0.08);
+  --cw-shadow-card: 0 14px 36px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --el-bg-color: #0d0e13;
+  --el-bg-color-page: #08090d;
+  --el-bg-color-overlay: #14161f;
+  --el-fill-color: #191c26;
+  --el-fill-color-light: #14161f;
+  --el-fill-color-lighter: #10121a;
+  --el-fill-color-extra-light: #0d0f15;
+  --el-fill-color-dark: #202432;
+  --el-fill-color-darker: #272c3d;
+  --el-fill-color-blank: #0d0e13;
+  --el-border-color: rgba(255, 255, 255, 0.14);
+  --el-border-color-light: rgba(255, 255, 255, 0.1);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.07);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.045);
+  --el-border-color-dark: rgba(255, 255, 255, 0.22);
+  --el-border-color-darker: rgba(255, 255, 255, 0.3);
+  --el-text-color-primary: #f5f5f4;
+  --el-text-color-regular: #d6d3d1;
+  --el-text-color-secondary: #a8a29e;
+  --el-text-color-placeholder: #78716c;
+  --el-color-primary: #f59e0b;
+  --el-color-primary-light-3: #fbbf24;
+  --el-color-primary-light-5: #fcd34d;
+  --el-color-primary-light-7: rgba(245, 158, 11, 0.26);
+  --el-color-primary-light-8: rgba(245, 158, 11, 0.18);
+  --el-color-primary-light-9: rgba(245, 158, 11, 0.12);
+  --el-color-primary-dark-2: #d97706;
+}
+
+html:root {
   .el-card {
     --el-card-border-radius: var(--ui-radius-large);
+    border-color: var(--cw-border-hairline);
+    background-color: var(--cw-surface);
+    box-shadow: var(--cw-shadow-card);
   }
 
   .el-popper {
     --el-popper-border-radius: var(--ui-radius-large);
     --el-popover-border-radius: var(--ui-radius-large);
+    backdrop-filter: blur(16px);
+  }
+
+  .el-dialog {
+    --el-dialog-border-radius: 16px;
+    border: 1px solid var(--cw-border-hairline);
+    background: var(--cw-surface);
+    box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  .el-button--primary {
+    font-weight: 600;
+    color: #0b0c10;
+    box-shadow: 0 2px 14px -2px var(--cw-accent-glow);
   }
 
   .canvasToolPopover {
@@ -51,7 +129,6 @@ html:root {
     > .el-scrollbar { border-radius: max(0px, calc(var(--el-popper-border-radius) - 1px)); }
   }
 
-  .el-dialog { --el-dialog-border-radius: var(--ui-radius-large); }
   .el-tag { --el-tag-border-radius: var(--ui-radius-small); }
 }
 
@@ -59,13 +136,15 @@ html,
 body,
 #app {
   margin: 0;
+  font-family: var(--el-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
   box-sizing: border-box;
 }
 
-// ACT: 去掉 WebKit 列表标记，避免下拉选项内容下移后被裁剪。
 .el-select-dropdown__item {
   list-style: none;
 }
@@ -93,7 +172,6 @@ body,
   }
 }
 
-// ACT: 触屏只加高下拉菜单项，便于手指点中；按钮尺寸由各工具栏按自身布局放大。
 @media (any-pointer: coarse) {
   .el-dropdown-menu__item {
     min-height: 40px;
@@ -106,6 +184,7 @@ body,
 
 *::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 *::-webkit-scrollbar-thumb {
   background-color: var(--el-border-color);

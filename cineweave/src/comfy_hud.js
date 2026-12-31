@@ -572,7 +572,7 @@
     const tfRec = lastData.tasks?.recent || [];
     let tasksHtml = "";
     if (tfRun.length || tfRec.length) {
-      tasksHtml += `<div class="tf-chud-sec-title">Toonflow 当前/最近任务</div>`;
+      tasksHtml += `<div class="tf-chud-sec-title">CineWeave 当前/最近任务</div>`;
       for (const t of tfRun) {
         const el = Math.max(0, Math.floor((Date.now() - t.createdAt) / 1000));
         tasksHtml += `<div class="tf-chud-task"><b>进行中</b> · ${esc(t.canvasPath)} · ${esc(t.nodeId)}（${esc(t.modelId)} ${t.duration || ""}s） · 已等待 ${fmtDur(el)}</div>`;
@@ -1601,6 +1601,7 @@ function normalizePictureRefs(raw) {
       histMode = "";
       histPageOpen = false;
     }
+    if (window.__CINEWEAVE_NATIVE_STUDIO__) return;
     const scopedItems = Array.from(document.querySelectorAll(".home .homeSidebar button.sidebarItem"));
     const items = scopedItems.length ? scopedItems : Array.from(document.querySelectorAll("button.sidebarItem"));
     if (!items.length) return;
@@ -1837,12 +1838,18 @@ function normalizePictureRefs(raw) {
       }
       const trigger = findActiveTrigger();
       if (!trigger) {
-        // Still on home screen -> click the inner projectEntry button of the project card
+        // Still on home screen -> close embedded HUD overlay & use direct CineWeave opener (fallback to projectEntry click)
         if (now - lastProjClick > 2500) {
-          const btn = findProjectButton();
-          if (btn) {
-            lastProjClick = now;
-            try { btn.click(); } catch {}
+          lastProjClick = now;
+          try {
+            const bg = document.getElementById("tf-hist-page-bg");
+            if (bg) bg.style.display = "none";
+          } catch {}
+          if (typeof window.__CINEWEAVE_OPEN_PROJECT__ === "function") {
+            try { void window.__CINEWEAVE_OPEN_PROJECT__(projectDir); } catch {}
+          } else {
+            const btn = findProjectButton();
+            if (btn) { try { btn.click(); } catch {} }
           }
         }
         return;

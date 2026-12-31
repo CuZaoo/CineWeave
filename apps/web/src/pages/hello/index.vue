@@ -19,32 +19,29 @@
         </el-button>
       </div>
       <div v-else class="welcomeContent">
-        <h1 id="welcomeTitle">快速开始</h1>
-        <p class="description">登录 Toonflow 即可免配置快速开始，直接开启创作。</p>
-        <accountPanel v-if="!loggedIn" class="accountContent" @loggedIn="startWithAccount" />
-        <el-button v-else class="startButton" type="primary" :loading="saving" @click="completeSetup">开始使用</el-button>
+        <h1 id="welcomeTitle">欢迎来到 CineWeave · 织影</h1>
+        <p class="description">开源 AI 影视创作平台，集无限画布、多 GPU 智能调度、素材编排与成片制作于一体。</p>
+        <el-button class="startButton" type="primary" :loading="saving" @click="completeSetup">进入工作台</el-button>
         <div class="secondaryActions">
           <template v-if="!multiTenantEnabled">
             <el-button class="secondaryButton" round :disabled="saving" @click="view = 'custom'">
               <icon-key class="buttonIcon" />
-              配置第三方模型
+              配置第三方文本模型
             </el-button>
-            <span class="separator">或</span>
           </template>
-          <el-button class="secondaryButton" round :loading="saving" @click="completeSetup">稍后配置</el-button>
         </div>
       </div>
 
       <footer class="pageFooter">
         <el-button class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
-        <p>© {{ new Date().getFullYear() }} Toonflow · 保留所有权利。</p>
+        <p>© {{ new Date().getFullYear() }} CineWeave · MIT License</p>
       </footer>
     </section>
     <div class="artPanel" aria-hidden="true">
       <bg class="artBg" />
       <div class="artBrand">
         <span class="artLogo" v-html="logoSvg" />
-        <span class="artName">Toonflow</span>
+        <span class="artName">CineWeave</span>
       </div>
     </div>
     <mobileConnect v-model="mobileConnectVisible" />

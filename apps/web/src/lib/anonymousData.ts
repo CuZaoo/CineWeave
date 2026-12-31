@@ -142,16 +142,7 @@ export function registerAnonymousData() {
       events,
       agent,
     };
-    void axios
-      .post("https://api.toonflow.net/web/telemetry/report", data, {
-        adapter: "fetch",
-        fetchOptions: { keepalive: true, referrerPolicy: "no-referrer" },
-        withCredentials: false,
-        withXSRFToken: false,
-        timeout: 10_000,
-        signal: controller.signal,
-      })
-      .catch(() => {});
+    // Upstream telemetry disabled in CineWeave.
   }
 
   function stop() {

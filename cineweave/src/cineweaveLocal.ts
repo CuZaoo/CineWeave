@@ -1,6 +1,6 @@
-// 本地生产栈 · Toonflow 媒体供应商 cineweaveLocal v1.5.0（12-26）
+// 本地生产栈 · CineWeave 媒体供应商 cineweaveLocal v1.5.0（12-26）
 //
-// v1.5.0 升级（支持三套纯真人+保运镜方案全走 Toonflow）：
+// v1.5.0 升级（支持三套纯真人+保运镜方案全走 CineWeave）：
 //   - 新增图像模型 flux-t2i-liveaction（Flux.1-dev-fp8 1344x768 纯真人文生图，0 动画像素污染）
 //   - h3-r2v 支持可选 firstFrame / lastFrame（方案 1：纯真人双关键帧锚定）
 //   - h3-r2v 原生支持 videos[0] + other.video_mode：
@@ -180,9 +180,15 @@ async function probeQueueLoad(ctx: ToolCtx, baseUrl: string): Promise<number> {
 
 async function leaseRequest(ctx: ToolCtx, body: any) {
   const send = body.op === "take" ? ctx.tool.fetch : (ctx.queryFetch || ctx.tool.fetch);
-  const res = await send("http://127.0.0.1:19437/leases", {
+  const isExec = body.op === "execution";
+  const configuredLease = String((ctx.config as any)?.leaseUrl || "").trim().replace(/\/+$/, "");
+  const leaseUrl = isExec
+    ? "http://127.0.0.1:19437/leases"
+    : (configuredLease || "http://127.0.0.1:19437/leases");
+  const payload = isExec ? body : { ...body, owner: String((ctx.config as any)?.leaseOwner || "cineweave") };
+  const res = await send(leaseUrl, {
     method:"POST", headers:{"content-type":"application/json"},
-    body:JSON.stringify(body), signal:AbortSignal.timeout(1500)
+    body:JSON.stringify(payload), signal:AbortSignal.timeout(1500)
   });
   if (!res.ok) throw new Error("预占服务 HTTP " + res.status);
   return res.json();
@@ -212,9 +218,13 @@ async function runWithFailover<T>(ctx: ToolCtx, urls: string[], fn: (base: strin
       base = (await leaseRequest(ctx,{op:"take",id,scores})).url;
       if (!remaining.has(base)) throw new Error("无效调度结果");
       reserved = true;
-    } catch {
+    } catch (leaseErr) {
       await finish("release");
       ctx.signal?.throwIfAborted();
+      const configuredLease = String((ctx.config as any)?.leaseUrl || "").trim();
+      if (configuredLease && !/^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(configuredLease)) {
+        throw new Error("共享 GPU 预占协调器不可用，已阻止任务以避免与生产环境冲突：" + String(leaseErr));
+      }
       const min = Math.min(...scores.map(s=>s.load));
       const ties = scores.filter(s=>s.load === min);
       base = ties[Math.floor(Math.random()*ties.length)].url;
@@ -437,9 +447,9 @@ async function comfyRun(
 ): Promise<MediaAsset[]> {
   const signal = combinedSignal(ctx, timeoutMs);
   signal.throwIfAborted();
-  const isPrimary = baseUrl.includes("@@GATEWAY@@:8188") || baseUrl.includes("127.0.0.1:8188") || baseUrl.includes("localhost:8188");
+  const isSecondary = baseUrl.includes("@@SECONDARY@@") || baseUrl.includes(":8193");
+  const isPrimary = !isSecondary && (baseUrl.includes("@@GATEWAY@@:8188") || baseUrl.includes("127.0.0.1:8188") || baseUrl.includes("localhost:8188") || baseUrl.includes(":8188"));
   const isGpu4 = baseUrl.includes(":9104");
-  const isSecondary = baseUrl.includes("@@SECONDARY@@");
   const runWf = isPrimary ? adaptWorkflowForMultiStream(workflow, "primary") : (isGpu4 ? adaptWorkflowForMultiStream(workflow, "gpu4") : (isSecondary ? adaptWorkflowForMultiStream(workflow, "secondary") : workflow));
   const clientId = newId("cineweavelocal");
 
@@ -509,7 +519,7 @@ async function comfyRun(
   await accepted();
   reportLiveProgress(promptId, { stage: "已提交到队列", step: 0, maxStep: 0 });
 
-  // Wire true remote cancellation when user clicks Stop in Toonflow!
+  // Wire true remote cancellation when user clicks Stop in CineWeave!
   let cancelledRemote = false;
   const onAbort = () => {
     if (cancelledRemote) return;
@@ -1565,7 +1575,7 @@ export default {
     if (isPinned && targetNodeRaw.replace(/\/+$/, "") === GPU2_H3 && (useTurbo || videos.length || needAux))
       throw new Error("GPU2 仅支持 H3 Max 图片参考和首尾帧，请关闭 Turbo 并移除控制视频，或选择自动调度");
     const autoUrls = needAux
-      ? ["http://@@GATEWAY@@:8188"]
+      ? baseUrls
       : (!useTurbo && h3MaxUrls.length ? Array.from(new Set([...h3MaxUrls, ...baseUrls])) : Array.from(new Set([...baseUrls, ...h3MaxUrls])));
     const urls = isPinned ? [targetNodeRaw.replace(/\/+$/, "")] : autoUrls;
     return runWithFailover(this, urls, async (base, accepted) => {

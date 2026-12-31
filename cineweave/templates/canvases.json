@@ -1,0 +1,1639 @@
+{
+  "assets/f52e809b-445b-4bc0-850e-ba587420f1db/content.md": "# ① 每次要改（左列 · 只动这 3 张卡）\n1. 替换 **多人同框图**\n2. 替换 **说话人声音 WAV**\n3. 编辑下面 **`✎ 谁在说话`**（已预填 `画面中唯一的人物`）\n",
+  "assets/87741d4f-d842-4458-9b00-c273b6407d58/content.md": "# ② 固定不动（中列）\n已连入右侧 H3，锁死 **90s 日剧胶片画风 + 其余人闭嘴静听**。\n平时不用碰。\n",
+  "assets/fa4b262a-e1ad-474e-8cb8-b24d4458d802/content.md": "# ③ 一键出片（直接点 ▶）\n提示词已由左+中两张中文卡自动拼入，默认 **`guide` 原音直驱口型 · 默认固定机位与首帧锚定 · 时长跟随画布秒数 · 1344×768 · 20 步 Max**。\n",
+  "assets/2ce34703-3042-4cc9-8247-90616c2d8ae5/content.md": "**口型与表情**：画面中唯一的人物从容开口说台词，口型自然克制且随原声同步；全程保持严肃、沉静、从容的神态，**严禁出现任何微笑、挑眉或夸张的面部动作**。 **动作锁定**：人物身体完全静止，肩膀与双手保持不动，**禁止任何手势、禁止点头摇头、禁止身体晃动**，仅保留极细微的自然呼吸与偶尔眨眼。 ",
+  "assets/79d1fd5d-5125-496a-8947-324640863a81/content.md": "1990年代日本悬疑电视剧实拍风格，35mm胶片颗粒，自然柔和室内光影。\n保持 <Picture 1> 的人物外观和场景细节。\n只有上面指定的那一位说话人跟随所附原声轨自然开口说话，口型与原声完全同步，不要朗读任何提示词文字。\n画面中的其余所有人物全程闭嘴保持安静倾听，只有极轻呼吸与眨眼，不要张嘴或抢戏。\n全片保持统一的光线、服化道和1990年代胶片质感。",
+  "模板画布/单人说话.json": {
+    "toonflowCanvas": true,
+    "nodes": [
+      {
+        "id": "f52e809b-445b-4bc0-850e-ba587420f1db",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "label": "① 每次要改 · 3 项",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/f52e809b-445b-4bc0-850e-ba587420f1db/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "520px",
+          "height": "155px"
+        }
+      },
+      {
+        "id": "87741d4f-d842-4458-9b00-c273b6407d58",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 640,
+          "y": 0
+        },
+        "data": {
+          "label": "② 固定不动 · 全局规则",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/87741d4f-d842-4458-9b00-c273b6407d58/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "520px",
+          "height": "155px"
+        }
+      },
+      {
+        "id": "fa4b262a-e1ad-474e-8cb8-b24d4458d802",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 1280,
+          "y": 0
+        },
+        "data": {
+          "label": "③ 一键出片（自动拼合左+中中文词）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/fa4b262a-e1ad-474e-8cb8-b24d4458d802/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "680px",
+          "height": "155px"
+        }
+      },
+      {
+        "id": "5d100601-2300-4442-bb48-9c712deca58a",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 210
+        },
+        "data": {
+          "label": "✎ 1. 替换多人同框图（<Picture 1>）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "520px",
+          "height": "360px"
+        }
+      },
+      {
+        "id": "2c251ac5-309f-4253-a249-7d39eb519910",
+        "type": "remote-imageNode",
+        "position": {
+          "x": 640,
+          "y": 636
+        },
+        "initialized": false,
+        "style": {
+          "width": "520px",
+          "height": "370px"
+        },
+        "data": {
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "label": "高清正脸（可选）· 填图后连至 H3 作为图 2",
+          "outputs": {}
+        }
+      },
+      {
+        "id": "c8e8bf40-e55e-41cd-828a-acca59395cb0",
+        "type": "remote-audioNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 620
+        },
+        "data": {
+          "label": "✎ 2. 替换说话人声音（<Audio 1>）",
+          "handles": [
+            {
+              "id": "audio",
+              "type": "source",
+              "dataType": "AUDIO",
+              "label": "音频输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "520px",
+          "height": "170px"
+        }
+      },
+      {
+        "id": "2ce34703-3042-4cc9-8247-90616c2d8ae5",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 0.9068878831799339,
+          "y": 848.7912680937229
+        },
+        "data": {
+          "label": "✎ 3. 每次只改这一句 · 谁在说话",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/2ce34703-3042-4cc9-8247-90616c2d8ae5/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "520px",
+          "height": "185px"
+        }
+      },
+      {
+        "id": "79d1fd5d-5125-496a-8947-324640863a81",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 640,
+          "y": 210
+        },
+        "data": {
+          "label": "🔒 固定提示词 · 90s画风 + 其余人闭嘴（不用改）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/79d1fd5d-5125-496a-8947-324640863a81/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "520px",
+          "height": "360px"
+        }
+      },
+      {
+        "id": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 1285.2145067144188,
+          "y": 208.7401574874989
+        },
+        "data": {
+          "label": "H3 单人说话（中文3列版 · 直接点 ▶）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"h3-r2v\"]",
+          "mode": "[\"imageReference:9\",\"videoReference:1\",\"audioReference:3\"]",
+          "duration": 8,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ],
+          "other": {
+            "seed": 2616623748,
+            "length_frames": 0,
+            "use_turbo": false,
+            "steps": 0,
+            "ref_image_size": "match",
+            "width": 1344,
+            "height": 768,
+            "audio_mode": "guide",
+            "target_node": "auto",
+            "video_mode": "controlnet",
+            "control_preprocess": "depth",
+            "control_strength": 0.55,
+            "camera_mode": "anchor",
+            "duration_mode": "seconds"
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "680px",
+          "height": "480px"
+        }
+      },
+      {
+        "id": "8b377ba3-539f-44fc-be68-3e4fda5eaf61",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 2080,
+          "y": 210
+        },
+        "data": {
+          "label": "MILD90 胶片调色（保原声 · 可选）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"video-style90\"]",
+          "mode": "",
+          "duration": 6,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ],
+          "other": {
+            "mode": "grade_mild",
+            "color_strength": 0,
+            "seed": 2616623748
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "620px",
+          "height": "420px"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d5f129d6-9f47-495c-95cc-7a0cfc9e7bbf",
+        "type": "simplebezier",
+        "source": "5d100601-2300-4442-bb48-9c712deca58a",
+        "target": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "sourceHandle": "image",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 540.9997493223785,
+        "sourceY": 439.2498719545473,
+        "targetX": 1264.2144624836317,
+        "targetY": 497.99000918784907
+      },
+      {
+        "id": "b0152179-7bc2-4239-9b61-05b14197f802",
+        "type": "simplebezier",
+        "source": "c8e8bf40-e55e-41cd-828a-acca59395cb0",
+        "target": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "sourceHandle": "audio",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 540.9997493223785,
+        "sourceY": 720.9999005172228,
+        "targetX": 1264.2144624836317,
+        "targetY": 497.99000918784907
+      },
+      {
+        "id": "29c05474-79dc-4043-92ce-f0b145838778",
+        "type": "simplebezier",
+        "source": "2ce34703-3042-4cc9-8247-90616c2d8ae5",
+        "target": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 541.9066372055585,
+        "sourceY": 957.2911518236833,
+        "targetX": 1264.2144624836317,
+        "targetY": 497.99000918784907
+      },
+      {
+        "id": "03e30a3d-8863-473f-9a66-3bfbb25f6b2a",
+        "type": "simplebezier",
+        "source": "79d1fd5d-5125-496a-8947-324640863a81",
+        "target": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1180.9997113077443,
+        "sourceY": 405.99991596637017,
+        "targetX": 1264.2144624836317,
+        "targetY": 497.99000918784907
+      },
+      {
+        "id": "5cd4a7b6-4faf-4e9b-989b-b79a6b7f6006",
+        "type": "simplebezier",
+        "source": "1e53a8bf-4680-4fc4-980a-f33ada3c970b",
+        "target": "8b377ba3-539f-44fc-be68-3e4fda5eaf61",
+        "sourceHandle": "video",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1986.2141640109708,
+        "sourceY": 497.99000918784907,
+        "targetX": 2059.0001078277496,
+        "targetY": 435.9998488173203
+      }
+    ],
+    "viewport": {
+      "x": 429.06880975430533,
+      "y": 88.13776815767588,
+      "zoom": 0.8027845911787791
+    }
+  },
+  "assets/cd19f54e-5e8d-4c6a-a5ac-bdf3f1e708ee/content.md": "把首帧图放上面、尾帧图放下面。默认只连这 2 张图，直接锁死「首尾帧必填」模式（6 卡满血 1344×768）。",
+  "assets/f501ab97-c915-4d35-a8f0-19cfbc25f82d/content.md": "提示词只写「中间怎么移」：push-in（推进放大）/ pull-back（拉远）/ pan left/right（摇镜）/ track（跟拍）。需要配音时去「工具_06」单独出 WAV 进剪映。",
+  "assets/3278a76d-72c0-43bb-8759-10dcc207390d/content.md": "默认 MILD90 轻度柔焦褪色，完整保留画面细节。满意后存进「成片库/EP01/」。",
+  "模板画布/首尾帧运镜台.json": {
+    "toonflowCanvas": true,
+    "nodes": [
+      {
+        "id": "cd19f54e-5e8d-4c6a-a5ac-bdf3f1e708ee",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "label": "STEP 1 · 放首帧和尾帧（先首后尾，别加别的线）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/cd19f54e-5e8d-4c6a-a5ac-bdf3f1e708ee/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "560px",
+          "height": "170px"
+        }
+      },
+      {
+        "id": "f501ab97-c915-4d35-a8f0-19cfbc25f82d",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 780,
+          "y": 0
+        },
+        "data": {
+          "label": "STEP 2 · H3 首尾帧运镜（已预设 6 秒 · 20 步 Max）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/f501ab97-c915-4d35-a8f0-19cfbc25f82d/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "720px",
+          "height": "170px"
+        }
+      },
+      {
+        "id": "3278a76d-72c0-43bb-8759-10dcc207390d",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 1700,
+          "y": 0
+        },
+        "data": {
+          "label": "STEP 3 · 90s 胶片调色（可选 · 20 秒）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/3278a76d-72c0-43bb-8759-10dcc207390d/content.md",
+          "outputs": {}
+        },
+        "style": {
+          "width": "720px",
+          "height": "170px"
+        }
+      },
+      {
+        "id": "78882fdb-31cc-4c2c-a2d9-f3fe13c1e023",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 240
+        },
+        "data": {
+          "label": "第 1 张 · 首帧图（点击替换）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "560px",
+          "height": "414px"
+        }
+      },
+      {
+        "id": "0126c030-16ad-4453-b3a5-29f78d95f0de",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 740
+        },
+        "data": {
+          "label": "第 2 张 · 尾帧图（点击替换）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "560px",
+          "height": "414px"
+        }
+      },
+      {
+        "id": "3aa2c782-adfb-4cb8-bb7a-f8ccc75fa1c9",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 780,
+          "y": 240
+        },
+        "data": {
+          "label": "H3 首尾帧运镜（已锁首尾帧必填）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"h3-r2v\"]",
+          "mode": "[\"imageReference:9\",\"videoReference:1\",\"audioReference:3\"]",
+          "duration": 6,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "镜头平稳地从首帧过渡到尾帧。",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": "镜头平稳地从首帧过渡到尾帧。"
+              }
+            ]
+          ],
+          "other": {
+            "seed": 2616623748,
+            "length_frames": 0,
+            "use_turbo": false,
+            "steps": 0,
+            "ref_image_size": "match",
+            "width": 1344,
+            "height": 768,
+            "audio_mode": "guide",
+            "target_node": "auto",
+            "video_mode": "controlnet",
+            "control_preprocess": "depth",
+            "control_strength": 0.55
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "720px",
+          "height": "500px"
+        }
+      },
+      {
+        "id": "a92f2a0c-2715-4696-aabb-4141fba12645",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 1700,
+          "y": 240
+        },
+        "data": {
+          "label": "MILD90 胶片调色（可选）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"video-style90\"]",
+          "mode": "",
+          "duration": 6,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "镜头平稳地从首帧过渡到尾帧。",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": "镜头平稳地从首帧过渡到尾帧。"
+              }
+            ]
+          ],
+          "other": {
+            "mode": "grade_mild",
+            "color_strength": 0,
+            "seed": 2616623748
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "720px",
+          "height": "440px"
+        }
+      },
+      {
+        "id": "ad7f74d8-b6c7-4287-a974-40c6b3255a1c",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 335.48387096774195,
+          "y": 1156.4516129032259
+        },
+        "data": {
+          "label": "图片",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        }
+      },
+      {
+        "id": "92879173-4783-4040-8e8a-7d16882f9962",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 98.38709677419342,
+          "y": 1558.0645161290324
+        },
+        "data": {
+          "label": "图片",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "91cbd93c-7d62-46c0-9b40-1c8ab844d045",
+        "type": "simplebezier",
+        "source": "78882fdb-31cc-4c2c-a2d9-f3fe13c1e023",
+        "target": "3aa2c782-adfb-4cb8-bb7a-f8ccc75fa1c9",
+        "sourceHandle": "image",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 580.999996062248,
+        "sourceY": 484.24999310893395,
+        "targetX": 759.0000669417843,
+        "targetY": 506.0000187043221
+      },
+      {
+        "id": "dca9fb82-a4b1-42ae-9502-f43b1a08be7c",
+        "type": "simplebezier",
+        "source": "0126c030-16ad-4453-b3a5-29f78d95f0de",
+        "target": "3aa2c782-adfb-4cb8-bb7a-f8ccc75fa1c9",
+        "sourceHandle": "image",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 580.999996062248,
+        "sourceY": 984.2499684979839,
+        "targetX": 759.0000669417843,
+        "targetY": 506.0000187043221
+      },
+      {
+        "id": "330b9b9b-26f0-42c8-aa28-68617fb84fba",
+        "type": "simplebezier",
+        "source": "3aa2c782-adfb-4cb8-bb7a-f8ccc75fa1c9",
+        "target": "a92f2a0c-2715-4696-aabb-4141fba12645",
+        "sourceHandle": "video",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1521.000015751008,
+        "sourceY": 506.0000187043221,
+        "targetX": 1678.999968497984,
+        "targetY": 476.000008859942
+      }
+    ],
+    "viewport": {
+      "x": 60,
+      "y": 60,
+      "zoom": 0.62
+    }
+  },
+  "assets/d818e436-97c8-401a-ad48-0861efe65ef8/content.md": "1990年代日本悬疑电视剧实拍风格，35mm胶片颗粒，自然柔和光影，环境光影方向一致，色彩自然，画面有层次。",
+  "assets/dc142b39-4e68-4013-b11a-344907c45896/content.md": "保持人物五官、发型、服装、体型和场景空间关系一致。动作符合物理规律，避免身份混淆、肢体变形和画面闪烁。单个连续镜头，无字幕、无水印。",
+  "assets/e6180409-23f5-4b69-a83d-9cc0f246815e/content.md": "<Picture 1>：\n<Picture 2>：",
+  "assets/a5e2d3c0-cb43-44b1-8500-abd56043b729/content.md": "主体保持自然呼吸，视线缓慢移向画面右侧，神情逐渐专注。",
+  "assets/11ea7d1b-3f52-4f20-ad1e-0fd42e473c40/content.md": "三脚架固定机位，以 <Picture 1> 为构图基准，保持景别、焦距和背景稳定。",
+  "assets/5d7b10ce-b379-4c31-b01b-460867df3881/content.md": "主角跟随输入音频自然说话，口型与语速同步，其他人物闭嘴倾听。",
+  "模板画布/多图参考.json": {
+    "toonflowCanvas": true,
+    "nodes": [
+      {
+        "id": "ddf70343-0f6c-4f42-a989-f48f6f3c005e",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "label": "参考图 1",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "420px",
+          "height": "320px"
+        }
+      },
+      {
+        "id": "6e3442d4-eef4-4009-9934-23b7778355e5",
+        "type": "remote-imageNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 390
+        },
+        "data": {
+          "label": "参考图 2",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": "IMAGE",
+              "label": "来源图片"
+            },
+            {
+              "id": "image",
+              "type": "source",
+              "dataType": "IMAGE",
+              "label": "图片输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "420px",
+          "height": "320px"
+        }
+      },
+      {
+        "id": "c7e02d10-0471-4d3e-b71b-d667debc0bbe",
+        "type": "remote-audioNode",
+        "initialized": false,
+        "position": {
+          "x": 0,
+          "y": 820
+        },
+        "data": {
+          "label": "参考音频（可选）",
+          "handles": [
+            {
+              "id": "audio",
+              "type": "source",
+              "dataType": "AUDIO",
+              "label": "音频输出"
+            }
+          ],
+          "outputs": {}
+        },
+        "style": {
+          "width": "420px",
+          "height": "170px"
+        }
+      },
+      {
+        "id": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 1230,
+          "y": 230
+        },
+        "data": {
+          "label": "H3 多图参考 · 自动合并六段提示词",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"h3-r2v\"]",
+          "mode": "[\"imageReference:9\",\"videoReference:1\",\"audioReference:3\"]",
+          "duration": 8,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ],
+          "other": {
+            "seed": 2616623748,
+            "length_frames": 0,
+            "use_turbo": false,
+            "steps": 0,
+            "ref_image_size": "match",
+            "width": 1344,
+            "height": 768,
+            "audio_mode": "guide",
+            "target_node": "auto",
+            "video_mode": "controlnet",
+            "control_preprocess": "depth",
+            "control_strength": 0.55,
+            "camera_mode": "anchor",
+            "duration_mode": "seconds"
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "680px",
+          "height": "480px"
+        }
+      },
+      {
+        "id": "ade599f7-6650-4061-9b93-e2107684050e",
+        "type": "remote-videoGenerationNode",
+        "initialized": false,
+        "position": {
+          "x": 1230,
+          "y": 870
+        },
+        "data": {
+          "label": "胶片调色（可选）",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "IMAGE",
+                "VIDEO",
+                "AUDIO",
+                "STRING"
+              ],
+              "label": "图片、视频、音频、文本输入"
+            },
+            {
+              "id": "video",
+              "type": "source",
+              "dataType": "VIDEO",
+              "label": "视频输出"
+            }
+          ],
+          "provider": "cineweaveLocal",
+          "model": "[\"cineweaveLocal\", \"video-style90\"]",
+          "mode": "",
+          "duration": 6,
+          "resolution": "1344x768",
+          "ratio": "16:9",
+          "generateAudio": true,
+          "prompt": "",
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ],
+          "other": {
+            "mode": "grade_mild",
+            "color_strength": 0,
+            "seed": 2616623748
+          },
+          "outputs": {}
+        },
+        "style": {
+          "width": "620px",
+          "height": "420px"
+        }
+      },
+      {
+        "id": "d818e436-97c8-401a-ad48-0861efe65ef8",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 0
+        },
+        "data": {
+          "label": "🔒 固定 ① · 电影质感",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/d818e436-97c8-401a-ad48-0861efe65ef8/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "165px"
+        }
+      },
+      {
+        "id": "dc142b39-4e68-4013-b11a-344907c45896",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 231
+        },
+        "data": {
+          "label": "🔒 固定 ② · 一致性约束",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/dc142b39-4e68-4013-b11a-344907c45896/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "185px"
+        }
+      },
+      {
+        "id": "e6180409-23f5-4b69-a83d-9cc0f246815e",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 482
+        },
+        "data": {
+          "label": "✎ 动态 ① · 图片对应",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/e6180409-23f5-4b69-a83d-9cc0f246815e/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "195px"
+        }
+      },
+      {
+        "id": "a5e2d3c0-cb43-44b1-8500-abd56043b729",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 743
+        },
+        "data": {
+          "label": "✎ 动态 ② · 动作表情",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/a5e2d3c0-cb43-44b1-8500-abd56043b729/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "155px"
+        }
+      },
+      {
+        "id": "11ea7d1b-3f52-4f20-ad1e-0fd42e473c40",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 964
+        },
+        "data": {
+          "label": "✎ 动态 ③ · 镜头运动",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/11ea7d1b-3f52-4f20-ad1e-0fd42e473c40/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "150px"
+        }
+      },
+      {
+        "id": "5d7b10ce-b379-4c31-b01b-460867df3881",
+        "type": "remote-textNode",
+        "initialized": false,
+        "position": {
+          "x": 535,
+          "y": 1180
+        },
+        "data": {
+          "label": "✎ 动态 ④ · 对白表现",
+          "handles": [
+            {
+              "id": "in",
+              "type": "target",
+              "dataType": [
+                "VIDEO",
+                "IMAGE",
+                "STRING",
+                "FILE"
+              ],
+              "label": "视频、图片、文本、文件输入"
+            },
+            {
+              "id": "text",
+              "type": "source",
+              "dataType": "STRING",
+              "label": "文本输出"
+            }
+          ],
+          "textPath": "assets/5d7b10ce-b379-4c31-b01b-460867df3881/content.md",
+          "outputs": {},
+          "promptModel": [
+            [
+              {
+                "type": "Write",
+                "text": ""
+              }
+            ]
+          ]
+        },
+        "style": {
+          "width": "565px",
+          "height": "155px"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "af88a3bf-24b1-4715-9037-02ebcfb37a73",
+        "type": "simplebezier",
+        "source": "ddf70343-0f6c-4f42-a989-f48f6f3c005e",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "image",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 440.9999796549479,
+        "sourceY": 175.99998643663193,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "f1d2f583-29bd-452f-be20-4fce50f4ad21",
+        "type": "simplebezier",
+        "source": "6e3442d4-eef4-4009-9934-23b7778355e5",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "image",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 440.9999796549479,
+        "sourceY": 565.999986436632,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "dfb87f76-7802-4120-958f-b35901c63713",
+        "type": "simplebezier",
+        "source": "c7e02d10-0471-4d3e-b71b-d667debc0bbe",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "audio",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 440.9999796549479,
+        "sourceY": 920.999986436632,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "592d103b-e424-489d-8ae6-1b8d73d1b11d",
+        "type": "simplebezier",
+        "source": "d818e436-97c8-401a-ad48-0861efe65ef8",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 98.49998643663194,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "7fce2824-e71d-46ab-b72c-29e46a94a53d",
+        "type": "simplebezier",
+        "source": "dc142b39-4e68-4013-b11a-344907c45896",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 339.49998643663196,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "8a9ae08d-294e-4379-8a38-d970183530e6",
+        "type": "simplebezier",
+        "source": "e6180409-23f5-4b69-a83d-9cc0f246815e",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 595.499986436632,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "9ee9f9a2-f89e-4f24-8841-64340519bef6",
+        "type": "simplebezier",
+        "source": "a5e2d3c0-cb43-44b1-8500-abd56043b729",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 836.499986436632,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "935d56e9-1eb1-4b34-a9ac-8804352796b9",
+        "type": "simplebezier",
+        "source": "11ea7d1b-3f52-4f20-ad1e-0fd42e473c40",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 1054.9999186197917,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "27a14901-9035-42c2-a781-84a63d5a07bc",
+        "type": "simplebezier",
+        "source": "5d7b10ce-b379-4c31-b01b-460867df3881",
+        "target": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "sourceHandle": "text",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1120.9999457465278,
+        "sourceY": 1273.4999186197917,
+        "targetX": 1208.999972873264,
+        "targetY": 485.99998643663196
+      },
+      {
+        "id": "37b783ed-6af6-4c05-9456-0d191e1956b7",
+        "type": "simplebezier",
+        "source": "1fe38532-0dc9-41f7-94e2-724313ffbbda",
+        "target": "ade599f7-6650-4061-9b93-e2107684050e",
+        "sourceHandle": "video",
+        "targetHandle": "in",
+        "updatable": false,
+        "selectable": true,
+        "focusable": false,
+        "data": {},
+        "label": "",
+        "interactionWidth": 40,
+        "animated": false,
+        "sourceX": 1930.9999457465278,
+        "sourceY": 485.99998643663196,
+        "targetX": 1208.999972873264,
+        "targetY": 1096.0000542534722
+      }
+    ],
+    "viewport": {
+      "x": -166.51865680536957,
+      "y": -85.80167254259136,
+      "zoom": 1.1875571196956054
+    }
+  }
+}

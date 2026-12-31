@@ -1,0 +1,9 @@
+{
+  "PROJECT": "Demo",
+  "EPISODE": "EP01",
+  "GATEWAY": "gateway.invalid",
+  "SECONDARY": "secondary.invalid",
+  "BIND": "127.0.0.1",
+  "CLIENT": "127.0.0.1",
+  "ASR_CONTEXT": "普通话"
+}
